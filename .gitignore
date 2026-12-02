@@ -18,3 +18,5 @@ Thumbs.db
 # Build output
 dist/
 coverage/
+
+REST-API.pdf
