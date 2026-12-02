@@ -1,11 +1,11 @@
-const express = require("express");
-const app = express();
+const express =require('express')
+const app = express()
 
 app.get("/",(req,res)=>{
     res.send("hello world")
 })
-app.get("/about",(req,res)=>{
-    res.send("hello this is about page")
+app.get("/contact",(req,res)=>{
+    res.send("hello welcome to contact")
 })
 
-app.listen(3000);
+app.listen(3000)
