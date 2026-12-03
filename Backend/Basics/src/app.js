@@ -1,16 +1,17 @@
-const express = require ("express")
-const app = express()
+const express = require("express");
+const app = express();
 
-app.use(express.json())
+app.use(express.json());
 
-const users=[]
+const users = [];
 
-app.post("/users",(req,res)=>{
-  users.push(req.body)
+app.post("/users", (req, res) => {
+  users.push(req.body);
 
   res.status(201).json({
-    message:"user Created successfully"
-  })
-})
+    message: "users ceated successfully",
+    users:users
+  });
+});
 
 module.exports=app
