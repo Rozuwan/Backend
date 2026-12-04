@@ -38,12 +38,14 @@ app.delete("/users/:index", (req, res) => {
 // PATCH method
 app.patch("/users/:index", (req, res) => {
   const index = req.params.index;
-  // define what do u wanna change for eg: this changes the username only not other details for other details u have to implement separate variables 
+
+  // define what do u wanna change for eg: this changes the username only not other details for other details u have to implement separate variables
   const username = req.body.username;
 
   users[index].username = username;
+
   res.status(200).json({
-    message: "users updated successfully",
+    message: "username updated successfully",
   });
 });
 
