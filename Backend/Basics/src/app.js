@@ -5,13 +5,22 @@ app.use(express.json());
 
 const users = [];
 
+// POST method
 app.post("/users", (req, res) => {
   users.push(req.body);
 
   res.status(201).json({
     message: "users ceated successfully",
-    users:users
+    users: users,
+  });
+
+  // Get method
+  app.get("/users", (req, res) => {
+    res.status(200).json({
+      message: "users fetched successfully",
+      users: users,
+    });
   });
 });
 
-module.exports=app
+module.exports = app;
