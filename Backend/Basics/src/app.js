@@ -21,6 +21,21 @@ app.post("/users", (req, res) => {
       users: users,
     });
   });
+
+  // DELETE method
+
+  // delete/users/(0,1,40,50)=>dynamic 
+
+  app.delete("/users/:index",(req,res)=>{
+    const index = req.params.index /* 0,1,40,50 */
+
+    delete users [index]
+
+    res.status(200).json({
+      message:"users deleted"
+    })
+
+  })
 });
 
 module.exports = app;
