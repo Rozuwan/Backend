@@ -29,4 +29,35 @@ app.get("/users", async (req, res) => {
   });
 });
 
+// DELETE
+app.delete("/users/:id", async (req, res) => {
+  const id = req.params.id;
+  await userModel.findOneAndDelete({
+    _id: id,
+  });
+  res.status(200).json({
+    message: "Users deleted successfully",
+  });
+});
+
+// PATCH
+app.patch("/users/:id", async (req, res) => {
+  const id = req.params.id;
+  const userName = req.body.userName;
+
+  await userModel.findOneAndUpdate(
+    // 2 objects => first:find on what basis ,second:what to update
+    {
+      _id: id,
+    },
+    {
+      userName: userName,
+    },
+  );
+
+  res.status(200).json({
+    message: "Username updated successfully",
+  });
+});
+
 module.exports = app;
