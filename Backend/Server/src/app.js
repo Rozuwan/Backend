@@ -20,9 +20,9 @@ app.post("/users", async (req, res) => {
 //GET
 app.get("/users", async (req, res) => {
   // saved users output inside users array
- const users = await userModel.findOne({
-  userName:"Ram"
- })
+  const users = await userModel.find();
+  //  find =>[{},{},{},{}]
+  // findOne => {} or null
   res.status(200).json({
     message: "Users fetched successfully",
     users: users,
