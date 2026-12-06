@@ -4,8 +4,8 @@ const userModel = require("./models/userModel");
 const app = express();
 app.use(express.json());
 
+// post
 app.post("/users", async (req, res) => {
-
   const data = req.body; /*{id,description}*/
 
   await userModel.create({
@@ -14,6 +14,16 @@ app.post("/users", async (req, res) => {
   });
   res.status(201).json({
     message: "users created successfully",
+  });
+});
+
+//GET
+app.get("/users", async (req, res) => {
+  // saved users output inside users array
+ const users = await userModel.find()
+  res.status(200).json({
+    message: "Users fetched successfully",
+    users: users,
   });
 });
 
