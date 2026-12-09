@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-const Feed = () => {
+const UserFeed = () => {
   const [posts, setPosts] = useState([]);
-
   useEffect(() => {
     axios
       .get("http://localhost:3000/posts")
       .then((res) => {
-        console.log(res.data.posts);
         setPosts(res.data.posts);
       })
       .catch(console.error);
@@ -28,4 +26,4 @@ const Feed = () => {
   );
 };
 
-export default Feed;
+export default UserFeed;
