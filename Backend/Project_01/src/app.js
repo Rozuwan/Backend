@@ -3,17 +3,19 @@ const multer = require("multer");
 const uploadFile = require("./services/storage.service");
 const postModel = require("./models/post.model");
 
-const app = express();x
+const app = express();
 
 // middleware
 app.use(express.json());
 
-// read files
+// upload => multer initialization
 const upload = multer({ storage: multer.memoryStorage() });
 
+// Upload image into server storage using multer
+
 app.post("/create-post", upload.single("image"), async (req, res) => {
-  console.log(req.body);
-  console.log(req.file);
+  // console.log(req.body);
+  // console.log(req.file);
 
   const result = await uploadFile(req.file.buffer);
 
@@ -28,6 +30,14 @@ app.post("/create-post", upload.single("image"), async (req, res) => {
   });
 });
 
-app.get("/posts",)
+// GET 
+app.get("/posts", async (req, res) => {
+  const posts = await postModel.find();
+
+  return res.status(200).json({
+    message: "Post fetched successfully",
+    posts,
+  });
+});
 
 module.exports = app;
