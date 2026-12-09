@@ -2,11 +2,13 @@ const express = require("express");
 const multer = require("multer");
 const uploadFile = require("./services/storage.service");
 const postModel = require("./models/post.model");
+const cors = require("cors")
 
 const app = express();
 
 // middleware
 app.use(express.json());
+app.use(cors())
 
 // upload => multer initialization
 const upload = multer({ storage: multer.memoryStorage() });
