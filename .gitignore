@@ -17,6 +17,17 @@ Thumbs.db
 
 # Build output
 dist/
+dist-ssr/
 coverage/
+*.local
+
+# Tool caches / misc
+logs/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
 REST-API.pdf
