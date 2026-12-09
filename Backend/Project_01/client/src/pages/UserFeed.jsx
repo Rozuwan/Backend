@@ -13,7 +13,7 @@ const UserFeed = () => {
   }, []);
 
   return (
-    <div>
+    <div className="feed-page">
       <section className="feed-section">
         {posts.map((post) => (
           <div key={post._id} className="post-card">

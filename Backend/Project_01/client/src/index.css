@@ -121,19 +121,21 @@ body{
     body{ overflow-y: auto; }
 }
 
-/* feed scrolls inside section because body is viewport-locked; widen to page scroll if a fixed header is added */
-.feed-section{
+/* body is viewport-locked, so the page wrapper scrolls and the section stays auto-height for multi-column flow */
+.feed-page{
     height: 100vh;
-    padding: clamp(24px, 8vh, 64px) 16px;
     overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+}
+/* shortcut: CSS columns fill top-to-bottom, so visual order is column-wise; upgrade to grid-template-rows: masonry once supported */
+.feed-section{
+    padding: clamp(24px, 8vh, 64px) 16px;
+    column-count: 5;
+    column-gap: 5px;
 }
 .post-card{
     width: 100%;
-    max-width: 460px;
-    margin: 0 auto;
+    margin: 0 0 5px;
+    break-inside: avoid;
     background: #fff;
     border: 1px solid #e1e5ea;
     border-radius: 14px;
@@ -143,17 +145,30 @@ body{
 .post-card img{
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
+    height: auto;
+    border-radius: 8px;
     background: #f8fafb;
+    transition: transform .3s ease;
 }
+
 .post-card p{
     padding: 14px 16px;
     font-size: .9375rem;
     overflow-wrap: anywhere;
 }
 
-@media (max-width: 480px){
-    .feed-section{ padding: 16px; }
+@media (max-width: 1280px){
+    .feed-section{ column-count: 4; }
+}
+@media (max-width: 1024px){
+    .feed-section{ column-count: 3; }
+}
+@media (max-width: 639px){
+    .feed-section{ column-count: 2; padding: 16px; }
     .post-card{ border-radius: 12px; }
+    .post-card img{ border-radius: 10px; }
+}
+@media (prefers-reduced-motion: reduce){
+    .post-card img{ transition: none; }
+    .post-card:hover img{ transform: none; }
 }
