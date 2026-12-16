@@ -5,9 +5,6 @@ const PORT = 3000;
 const connectDb = require("./src/Database/db");
 connectDb();
 
-app.listen(
-  (PORT,
-  () => {
-    console.log(`Server is running at port ${PORT}`);
-  }),
-);
+app.listen(PORT, () => {
+  console.log(`Server is running at port ${PORT}`);
+});
